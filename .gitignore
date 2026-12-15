@@ -1,0 +1,7 @@
+# NUNCA subir as chaves
+CHAVES-SECRETAS.txt
+*.env
+tmp/
+__pycache__/
+*credentials*
+*.csv

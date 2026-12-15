@@ -1,0 +1,47 @@
+# O que o bot procura nas lojas. Um termo por linha (pode editar à vontade).
+# A cada rodada ele pega os próximos 4 termos da lista, em rodízio (10 rodadas = 40 termos por dia).
+# A ordem mistura gadgets, hardware e games para cada rodada ter variedade.
+fone bluetooth
+placa de vídeo rtx
+controle sem fio pc
+teclado mecânico
+ssd nvme 1tb
+console portátil retrô
+mouse gamer
+processador ryzen
+controle xbox
+fone com cancelamento de ruído
+memória ram ddr5
+nintendo switch
+headset gamer
+monitor gamer 144hz
+controle 8bitdo
+smartwatch
+placa de vídeo radeon
+playstation 5
+power bank
+fonte 650w 80 plus
+headset ps5
+caixa de som bluetooth
+water cooler
+steam deck
+carregador turbo usb-c
+placa mãe am5
+cadeira gamer
+echo dot alexa
+gabinete gamer
+mouse sem fio
+hd externo
+processador intel core
+microfone usb
+kindle
+memória ram ddr4
+webcam full hd
+roteador wi-fi 6
+monitor 27 polegadas
+cartão micro sd
+lâmpada inteligente
+hub usb-c
+ssd 500gb
+tablet
+pendrive

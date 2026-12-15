@@ -1,0 +1,44 @@
+name: Bot de ofertas
+
+on:
+  schedule:
+    # Horário de Brasília = UTC - 3  ->  8h, 10h, 12h, 13h, 15h, 17h, 19h, 20h, 21h e 22h (10 posts)
+    # (minuto quebrado: nos redondos o GitHub atrasa mais)
+    - cron: "13 11,13,15,16,18,20,22,23,0,1 * * *"
+  workflow_dispatch: {}   # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency: bot-ofertas-techobby
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodada de ofertas
+        run: python bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
+          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
+          AMAZON_VERSION: ${{ secrets.AMAZON_VERSION }}
+          AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+      - name: Guardar histórico de preços
+        if: always()
+        run: |
+          git config user.name "bot-ofertas"
+          git config user.email "bot-ofertas@users.noreply.github.com"
+          git add estado
+          git diff --cached --quiet || (git commit -m "estado da rodada" && git pull --rebase && git push)
