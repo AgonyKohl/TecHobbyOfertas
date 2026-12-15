@@ -83,6 +83,10 @@ def carregar_chaves():
     for k in CAMPOS:                      # GitHub Secrets têm prioridade
         if os.environ.get(k):
             cfg[k] = os.environ[k].strip()
+    # aceita o canal colado como link (https://t.me/Nome) e transforma em @Nome
+    m = re.match(r"(?:https?://)?t\.me/([A-Za-z0-9_]+)/?$", cfg.get("TELEGRAM_CANAL", ""))
+    if m:
+        cfg["TELEGRAM_CANAL"] = "@" + m.group(1)
     return cfg
 
 
