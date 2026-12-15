@@ -20,11 +20,12 @@ def legenda(o, exemplo=False):
     linhas = []
     if exemplo:
         linhas += ["🧪 <b>POST DE EXEMPLO</b> (não é uma oferta real)", ""]
-    # #publi vai na última linha (pedido do usuário: 1ª linha = destaque na prévia). CONAR: afiliado = publicidade
+    # 1ª linha = nome do produto, que é o que aparece na prévia do feed (usuário, 15/12/2026);
+    # desconto/achado vem logo abaixo. #publi vai na última linha. CONAR: afiliado = publicidade
     topo = o.get("topo") or (f"🔥 <b>-{round(o['desconto'])}%</b> {na(o['loja'])}"
                              if o.get("desconto") else f"🔥 {o['loja']}")
     titulo = o["titulo"] if len(o["titulo"]) <= 100 else o["titulo"][:100].rsplit(" ", 1)[0] + "…"
-    linhas += [topo, f"<b>{html.escape(titulo)}</b>", ""]
+    linhas += [f"<b>{html.escape(titulo)}</b>", topo, ""]
     if o.get("preco_antigo") and not o.get("a_partir") and float(o["preco_antigo"]) > float(o["preco"]):
         linhas.append(f"De <s>{reais(o['preco_antigo'])}</s> por <b>{reais(o['preco'])}</b>")
     else:
