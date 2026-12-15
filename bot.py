@@ -41,7 +41,8 @@ RELEVANTE = re.compile(
 # SSD/pendrive/cartão de vários TB por preço de banana em loja chinesa = capacidade falsa (golpe clássico)
 ARMAZENAMENTO = re.compile(r"\bssd\b|nvme|pen ?drive|micro ?sd|cart[aã]o de mem|hd externo", re.I)
 REAIS_POR_TB = 150            # abaixo disso por TB, na Shopee/AliExpress, é suspeito
-# console/portátil com "10.000 jogos" vem com jogos piratas: não promover no canal
+# console/portátil com "10.000 jogos" (R36S e afins): o usuário liberou em 15/12/2026. True = volta a cortar
+FILTRAR_JOGOS = False
 JOGOS_PIRATAS = re.compile(r"\d[\d.]{2,}\s*(mil\s*)?(jogos|games)|mil jogos|jogos (inclusos|embutidos|pr[eé]-?instalados)|"
                            r"game ?stick|\b\d+\s?mil\b.*(console|controle|joystick|video ?game)|"
                            r"(console|joystick|video ?game).*\b\d+\s?mil\b", re.I)
@@ -53,9 +54,9 @@ EXCLUIR = re.compile(r"capinha|capa (para|de) (celular|iphone|galaxy|redmi|motor
 
 
 def suspeito(o):
-    """Capacidade falsa (armazenamento) ou console com jogos piratas."""
+    """Capacidade falsa (armazenamento) ou, se ligado, console com jogos embutidos."""
     t = o["titulo"]
-    if JOGOS_PIRATAS.search(t):
+    if FILTRAR_JOGOS and JOGOS_PIRATAS.search(t):
         return True
     if o["loja"] in DESCONTO_INFLADO and ARMAZENAMENTO.search(t):
         tb = re.search(r"(\d+)\s?tb\b", t, re.I)
