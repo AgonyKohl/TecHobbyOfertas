@@ -34,7 +34,9 @@ def legenda(o, exemplo=False):
     for extra in ("selo", "nota", "cupom", "aviso"):
         if o.get(extra):
             linhas.append(o[extra])
-    linhas += ["", f"🛒 Compre aqui: {html.escape(o['link'])}", "", RODAPE]
+    link = html.escape(o["link"])
+    # link enorme (o curto falhou) fica escondido atrás do texto, para não encher o post
+    linhas += ["", f"🛒 Compre aqui: {link}" if len(o["link"]) <= 120 else f'🛒 <a href="{link}">Compre aqui</a>', "", RODAPE]
     linhas.append(" ".join(["#publi"] + ["#" + t for t in o.get("tags", [])]))
     return "\n".join(linhas)
 

@@ -2,11 +2,12 @@
 
 Teste direto:  python lojas/aliexpress.py "fone bluetooth"
 """
-import hashlib, hmac, json, re, sys, time, urllib.parse, urllib.request, urllib.error
+import hashlib, hmac, json, random, re, sys, time, urllib.parse, urllib.request, urllib.error
 
 URL = "https://api-sg.aliexpress.com/sync"
 APROVACAO_MIN = 90   # % de avaliações positivas
 VENDAS_MIN = 20
+ESPERAS = (1.5, 2.5, 4, 6, 10)   # segundos entre tentativas quando o AliExpress recusa por excesso de pedidos
 
 
 class AliExpress:
@@ -18,6 +19,18 @@ class AliExpress:
             raise LookupError("sem chaves")
 
     def chamar(self, metodo, params):
+        """O limite é ~1 pedido por segundo, somando os dois bots (mesma chave): se recusar, espera e repete.
+        Sem isso o link curto falhava em ~1 de cada 10 posts e saía o link enorme (22/12/2026)."""
+        for espera in ESPERAS:
+            try:
+                return self._chamar(metodo, params)
+            except RuntimeError as e:
+                if "ApiCallLimit" not in str(e):
+                    raise
+                time.sleep(espera + random.random())
+        return self._chamar(metodo, params)
+
+    def _chamar(self, metodo, params):
         p = {"app_key": self.key, "sign_method": "sha256", "timestamp": str(int(time.time() * 1000)),
              "method": metodo, "format": "json", "v": "2.0", **{k: str(v) for k, v in params.items()}}
         texto = "".join(k + p[k] for k in sorted(p))
